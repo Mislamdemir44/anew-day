@@ -1,25 +1,26 @@
 # Architecture
 
-> **Template — filled during bootstrap.** Describe the architecture you *decided on*, not an
-> aspiration. Agents read this file before planning; vague answers here become vague code.
+Bu belge Şirket Karnesi'nin karar verilmiş mimarisini tanımlar.
 
 ## System overview
-<!-- 3–6 sentences: what the system is, its architectural style (monolith / modular monolith /
-services / etc.), and the one-line reason for that choice (link the ADR). -->
+Ürün .NET backend, React SPA ve PostgreSQL ile çok kiracılı bir SaaS olarak kurulacaktır. MVP, operasyon ve dağıtım maliyetini düşük tutmak için modüler monolit mimariyle tek uygulama olarak dağıtılır. Bileşenler Teklif, İş/Gelir Planı, Tahsilat, Gider, Hedef, Kimlik ve Karne modüllerine ayrılır.
 
 ## Modules / components and ownership
-<!-- One row per module: single responsibility + the data it owns (conceptual, not table-level). -->
-
 | Module | Single responsibility | Owns |
 |---|---|---|
-| | | |
+| Teklif | Teklif sürümleri, durum geçişleri ve kazanma kayıp akışı | Quote, QuoteRevision |
+| İş/Gelir | Kazanan teklifi işe dönüştürür ve gelir planı oluşturur | Job, RevenueLine |
+| Tahsilat | Gelir satırı tahsilatını kaydeder ve gerçekleşmeye yansıtır | Collection/tahsilat tarihi |
+| Gider | Gider ve tekrarlı gider planlarını yönetir | Expense |
+| Hedef | Ay/çeyrek/yıl hedefleri ve tarihçeyi yönetir | Target |
+| Karne | Hedef, gerçekleşme, açık hat, gecikme ve projeksiyon görünümünü hesaplar | Hesaplanan görünüm |
+| Kimlik/Kurumsal izolasyon | Kullanıcıları, rollerini ve kurum sınırını uygular | Organization, User |
 
 ## Communication rules
-<!-- When is a direct call allowed, when an event/message, when is it forbidden? -->
+Modüller tanımlı uygulama servisleri/arayüzler üzerinden iletişim kurar. React doğrudan PostgreSQL veya modül iç varlıklarına erişmez. Aynı işlemde senkron çağrı kullanılır; modüller arası geçişler kayıtlı domaine olaylarıyla izlenebilir. Karne görünümü varlık olarak değil sorgu/hesaplama olarak üretilir.
 
 ## Forbidden dependencies (make them testable)
-<!-- Concrete prohibitions an architecture test could assert, e.g.
-"Module A never accesses Module B's internal types or storage — only its public interface." -->
+Teklif modülü İş modülünün iç tablolarına/varlıklarına doğrudan erişemez; kazanım dönüşümü İş tarafından tanımlı arayüz üzerinden yapılır. Modüller diğerinin DbContext tablolarına sorgu atamaz. Karne modülü kaynak verileri dışındaki modüllerin özel saklama ayrıntıları yerine public sorgu/arayüzler üzerinden okur.
 
 ## Deliberately out of scope
-<!-- Conscious non-goals for the current version. -->
+Microservices, çoklu para birimi, muhasebe entegrasyonu, teklif PDF üretimi, aktivite/görev takibi, API paketi, SSO ve S3 benzeri dış veri eşlemesi v1 kapsamında değildir.

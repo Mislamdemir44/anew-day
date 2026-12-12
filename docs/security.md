@@ -1,20 +1,16 @@
 # Security
 
-> **Template — filled during bootstrap.** Baseline rules agents must honor in every plan and review.
-
 ## Secrets
-- Secrets never enter the repo, specs, prompts, or chat. `.env` is gitignored; provide `.env.example`.
-- Agents never print secret values, even when debugging.
+Secrets never enter the repo, specs, prompts or chat. `.env` is gitignored; `.env.example` has names only.
 
 ## Input & output
-<!-- Validation strategy at boundaries; what is escaped/encoded; what never leaks in error messages. -->
+Tüm HTTP sınırlarında şema, uzunluk, enum ve tenant/rol yetkisi doğrulanır. Kişisel ve finans verisi yeniden gösterimlere/JSON/loglara sızdırılmaz; hata mesajları minimum bilgi verir.
 
 ## AuthN / AuthZ
-<!-- Who may call what; where authorization is enforced; default-deny statements. -->
+Kimlik e-posta/parola ve Google/Microsoft girişidir. Rol seti sahip, satış, finans ve görüntüleyicidir. Kurum izolasyonu sunucu tarafında varsayılan-deny olarak uygulanır; görüntüleyici salt okunur.
 
 ## Dependencies
-<!-- Policy for adding new dependencies: who approves, what gets checked (license, maintenance, CVEs). -->
+Yeni dependency: lisans, maintenance, CVE ve lockfile etkisi incelenir; kurum içi onay olmadan kritik production dependency eklenmez.
 
 ## Review lens
-Security is a mandatory dimension of every independent review (see `prompts/review.md`), not a
-separate afterthought phase.
+Security is a mandatory dimension of every independent review.

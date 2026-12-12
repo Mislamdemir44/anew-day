@@ -1,20 +1,19 @@
 # AGENTS.md — Project Rules
+## Project summary
+Şirket Karnesi, 5–100 kişilik KOBİ'ler için teklif, iş, gelir planı, tahsilat, gider ve hedefleri tek yönetim zincirinde birleştiren sektör bağımsız bir SaaS'tır. Hedef gerçekleşmesi tahsilattan akar; ürün CRM veya muhasebe sistemi değildir.
 
-> **STATUS: NOT CONFIGURED.** This workspace has not been adapted to a project yet.
-> The only correct first action is the bootstrap workflow (`workflows/bootstrap.md`).
-> Until bootstrap completes and rewrites this file, do not write application code.
+## Stack
+.NET backend, React önyüz ve PostgreSQL. Başlangıç mimarisi tek dağıtılan uygulama içinde modüler monolit; çok kiracılı SaaS. Saatler UTC, para birimi kurum ayarlı ve v1'de tek para birimi.
 
 ## Operating mode
-
-**Mode: unset** — bootstrap sets `lite` or `strict` (`workflows/README.md`); every workflow honors its gates.
+**Mode: lite** — bootstrap sets `lite` or `strict` (`workflows/README.md`); every workflow honors its gates.
 **Approvals: auto** — after the human approves the spec, plan approval and triage follow the independent reviewer's
 recommendation; ship, a Critical finding and a sensitive area stay human; `human` restores four human gates (ANEW-0013).
 **Start work** with `/new-feature` in lite (it chains the segments and asks at each human gate) or with
 `/analyze` in strict (one segment per role). Segment commands always stop (`workflows/segments.md`).
-**Language: unset** — bootstrap sets `chat=<xx> · docs=<xx>`; protocol fields stay English (`docs/conventions.md`).
+**Language: Turkish · Turkish** — bootstrap sets `chat=<xx> · docs=<xx>`; protocol fields stay English (`docs/conventions.md`).
 
 ## Invariant rules (these survive bootstrap — never delete or weaken them)
-
 1. **No spec, no code.** Every piece of work starts as a spec in `specs/active/` (from `specs/TEMPLATE.md`).
 2. **Plan before build.** The plan is approved before any code is written — by a human, or under `Approvals: auto` by the recorded result of an independent plan check.
 3. **The producer never verifies its own work.** Review and QA run in a separate session or a read-only subagent, working from files (diff + spec), never from the builder's chat.
